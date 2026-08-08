@@ -390,6 +390,22 @@
     <!-- <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script> -->
     <script>
+        // Global listener for image loading errors to load a fallback placeholder
+        document.addEventListener('error', function (event) {
+            if (event.target.tagName.toLowerCase() === 'img') {
+                const src = event.target.src;
+                if (src.includes('/storage/')) {
+                    if (src.includes('/users/') || event.target.className.includes('avatar') || event.target.id.includes('avatar') || event.target.id.includes('Avatar')) {
+                        event.target.src = "{{ asset('admin_panel/assets/images/users/avatar-1.jpg') }}";
+                    } else if (src.includes('/ambulances/')) {
+                        event.target.src = "{{ asset('admin_panel/assets/images/small/img-1.jpg') }}";
+                    } else {
+                        event.target.src = "{{ asset('admin_panel/assets/images/small/img-2.jpg') }}";
+                    }
+                }
+            }
+        }, true);
+
         document.addEventListener('DOMContentLoaded', function() {
             var userDropdown = document.getElementById('page-header-user-dropdown');
             var dropdownMenu = new bootstrap.Dropdown(userDropdown);

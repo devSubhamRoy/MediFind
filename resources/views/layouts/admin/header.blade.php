@@ -238,7 +238,7 @@
                 <button type="button" class="btn w-100 px-0 border-0" id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <span class="d-flex align-items-center">
                         <div class="flex-shrink-0">
-                            <img src="admin_panel/assets/images/users/avatar-2.jpg" class="img-fluid header-profile-user rounded-circle" alt="">
+                            <img src="{{asset('admin_panel/assets/images/users/avatar-2.jpg')}}" class="img-fluid header-profile-user rounded-circle" alt="">
                         </div>
 
                         <div class="flex-grow-1 ms-2 text-start">
@@ -426,6 +426,23 @@
     <!-- <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script> -->
 
+    <script>
+        // Global listener for image loading errors to load a fallback placeholder
+        document.addEventListener('error', function (event) {
+            if (event.target.tagName.toLowerCase() === 'img') {
+                const src = event.target.src;
+                if (src.includes('/storage/')) {
+                    if (src.includes('/users/') || event.target.className.includes('avatar') || event.target.id.includes('avatar') || event.target.id.includes('Avatar')) {
+                        event.target.src = "{{ asset('admin_panel/assets/images/users/avatar-1.jpg') }}";
+                    } else if (src.includes('/ambulances/')) {
+                        event.target.src = "{{ asset('admin_panel/assets/images/small/img-1.jpg') }}";
+                    } else {
+                        event.target.src = "{{ asset('admin_panel/assets/images/small/img-2.jpg') }}";
+                    }
+                }
+            }
+        }, true);
+    </script>
     </head>
 </body>
 
