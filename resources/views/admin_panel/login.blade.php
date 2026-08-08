@@ -54,6 +54,7 @@
             url: "{{ route('admin.login-check') }}",
             method: "POST",
             data: {
+                _token: $('meta[name="csrf-token"]').attr('content'),
                 email: $('input[name="email"]').val(),
                 password: $('input[name="password"]').val(),
             },

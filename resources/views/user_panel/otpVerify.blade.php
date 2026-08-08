@@ -83,6 +83,7 @@
                 url: "{{ route('verify.otp') }}",
                 method: "POST",
                 data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
                     email: $('input[name="email"]').val(),
                     first_name: $('input[name="first_name"]').val(),
                     last_name: $('input[name="last_name"]').val(),
@@ -118,6 +119,7 @@
         $('#resendOtp').on('click', function(e) {
             e.preventDefault();
             let formData = new FormData();
+            formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
             formData.append('email', $('input[name="email"]').val());
             formData.append('first_name', $('input[name="first_name"]').val());
             formData.append('last_name', $('input[name="last_name"]').val());

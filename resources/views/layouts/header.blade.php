@@ -417,6 +417,22 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
 
     <script>
+        // Global listener for image loading errors to load a fallback placeholder
+        document.addEventListener('error', function (event) {
+            if (event.target.tagName.toLowerCase() === 'img') {
+                const src = event.target.src;
+                if (src.includes('/storage/')) {
+                    if (src.includes('/users/') || event.target.className.includes('avatar') || event.target.id.includes('avatar') || event.target.id.includes('Avatar')) {
+                        event.target.src = "{{ asset('admin_panel/assets/images/users/avatar-1.jpg') }}";
+                    } else if (src.includes('/ambulances/')) {
+                        event.target.src = "{{ asset('admin_panel/assets/images/small/img-1.jpg') }}";
+                    } else {
+                        event.target.src = "{{ asset('admin_panel/assets/images/small/img-2.jpg') }}";
+                    }
+                }
+            }
+        }, true);
+
         document.addEventListener('click', function(event) {
             const dropdowns = document.querySelectorAll('.dropdown');
             dropdowns.forEach(dropdown => {

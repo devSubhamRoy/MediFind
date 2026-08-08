@@ -101,6 +101,7 @@
                 method: "POST",
                 // data: $(this).serialize(),
                 data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
                     email: $('input[name="email"]').val(),
                     first_name: $('input[name="first_name"]').val(),
                     last_name: $('input[name="last_name"]').val(),
@@ -143,6 +144,7 @@
                 url: "{{ route('send.otp') }}",
                 method: "POST",
                 data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
                     email: $('input[name="email"]').val(),
                     phone: $('input[name="phone"]').val()
                 },
