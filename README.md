@@ -110,7 +110,7 @@ php artisan serve
 Open `http://localhost:8000` in your browser.
 
 ---
-
+<!--
 ## Screenshots
 
 > _Add screenshots here after UI is ready._
@@ -120,7 +120,7 @@ Open `http://localhost:8000` in your browser.
 | ![home](screenshots/home.png) | ![listing](screenshots/listing.png) | ![emergency](screenshots/emergency.png) |
 
 ---
-
+-->
 ## Application Routes
 
 ### User Panel Routes
